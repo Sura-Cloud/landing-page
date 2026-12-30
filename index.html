@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spindle, a bicycle workshop</title>
+    <meta name="description" content="Repairs, tune-ups and wheel building. We call you with the price before we touch a bolt." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="hero">
+      <nav class="wrap bar" aria-label="Main">
+        <a class="name" href="./">Spindle</a>
+        <a href="#prices">Prices</a>
+        <a href="#visit">Visit</a>
+      </nav>
+
+      <div class="wrap pitch">
+        <h1>Your bike should be quiet</h1>
+        <p>Clicks, creaks and rubbing brakes mean something is wearing out. Bring it in and we will find it.</p>
+        <a class="button" href="mailto:hello@example.com?subject=My%20bike">Book a repair</a>
+      </div>
+
+      <!-- The wheel turns as the page scrolls. One pair of spokes, repeated around the hub. -->
+      <svg class="wheel" viewBox="-200 -200 400 400" aria-hidden="true">
+        <defs>
+          <g id="spokes">
+            <path d="M12 -8 L-20 -168" />
+            <path d="M-12 -8 L20 -168" />
+          </g>
+        </defs>
+        <circle r="188" stroke-width="16" />
+        <circle r="170" stroke-width="4" />
+        <circle r="14" stroke-width="8" />
+        <g stroke-width="1.6">
+          <use href="#spokes" />
+          <use href="#spokes" transform="rotate(30)" />
+          <use href="#spokes" transform="rotate(60)" />
+          <use href="#spokes" transform="rotate(90)" />
+          <use href="#spokes" transform="rotate(120)" />
+          <use href="#spokes" transform="rotate(150)" />
+          <use href="#spokes" transform="rotate(180)" />
+          <use href="#spokes" transform="rotate(210)" />
+          <use href="#spokes" transform="rotate(240)" />
+          <use href="#spokes" transform="rotate(270)" />
+          <use href="#spokes" transform="rotate(300)" />
+          <use href="#spokes" transform="rotate(330)" />
+        </g>
+        <path d="M0 -170 V-146" stroke-width="7" />
+      </svg>
+    </header>
+
+    <main id="main">
+      <section class="wrap" id="prices">
+        <h2>What it costs</h2>
+        <p class="lead">Labour only. Parts are charged at the price on the box.</p>
+        <table>
+          <thead class="hidden">
+            <tr><th scope="col">Service</th><th scope="col">Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Flat tyre <span>While you wait, ten minutes</span></th><td>$12</td></tr>
+            <tr><th scope="row">Brakes <span>Pads, cables and a test ride</span></th><td>$25</td></tr>
+            <tr><th scope="row">Full tune-up <span>Gears, brakes, bearings and wheels</span></th><td>$70</td></tr>
+            <tr><th scope="row">Wheel building <span>Laced and trued by hand</span></th><td>$90</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="steps">
+        <div class="wrap">
+          <h2>How a repair goes</h2>
+          <ol>
+            <li><h3>Leave the bike</h3><p>No appointment needed. Tell us what you hear and when you hear it.</p></li>
+            <li><h3>Get a call</h3><p>The same day, with the price. Nothing is repaired before you say yes.</p></li>
+            <li><h3>Ride home</h3><p>Most bikes are ready in two days. We keep the worn parts so you can see them.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="wrap visit" id="visit">
+        <div>
+          <h2>Come by</h2>
+          <address>
+            14 Canal Street, by the footbridge<br />
+            <a href="tel:+15550100">555 0100</a><br />
+            <a href="mailto:hello@example.com">hello@example.com</a>
+          </address>
+        </div>
+        <dl>
+          <div><dt>Tuesday to Friday</dt><dd>9:00 to 18:00</dd></div>
+          <div><dt>Saturday</dt><dd>10:00 to 14:00</dd></div>
+          <div><dt>Sunday and Monday</dt><dd>Closed, out riding</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="wrap">Spindle bicycle workshop</footer>
+  </body>
+</html>

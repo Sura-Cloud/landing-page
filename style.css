@@ -1,0 +1,316 @@
+/* Change these colors and the whole page follows. The second one of each pair is for dark mode. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#fbfdfc, #0c1a17);
+  --ink: light-dark(#10241f, #e4f3ee);
+  --soft: light-dark(#4b635c, #a3bcb4);
+  --line: light-dark(#cbdad5, #29423b);
+  --hero: light-dark(#7fd1c0, #12463d);
+  --hero-ink: light-dark(#10241f, #d5f5ec);
+  --wheel: light-dark(#10241f, #7fd1c0);
+  --band: light-dark(#e3f3ef, #122924);
+  --button: light-dark(#10241f, #7fd1c0);
+  --button-ink: light-dark(#ffffff, #0c1a17);
+}
+
+@font-face {
+  font-family: Archivo;
+  src: url(fonts/archivo.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+*,
+*::before {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.125rem/1.55 Archivo, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+/* Wide and heavy, like the lettering on a steel frame. */
+h1,
+h2,
+.name {
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 7.2vw, 5.5rem);
+  max-width: 9.5em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: -100vw;
+  z-index: 2;
+  padding: 0.75rem 1rem;
+  background: var(--page);
+}
+
+.skip:focus {
+  left: 0;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--hero);
+  color: var(--hero-ink);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  padding-block: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.bar a {
+  padding-block: 0.4rem;
+  text-decoration: none;
+}
+
+.bar a:hover {
+  text-decoration: underline;
+}
+
+.name {
+  font-size: 1.375rem;
+  margin-right: auto;
+}
+
+.pitch {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+  padding-block: clamp(3rem, 9vw, 7rem) clamp(16rem, 62vw, 22rem);
+}
+
+.pitch p {
+  max-width: 27em;
+  font-size: 1.25rem;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 99px;
+  background: var(--button);
+  color: var(--button-ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+.wheel {
+  position: absolute;
+  width: clamp(26rem, 115vw, 38rem);
+  right: 50%;
+  bottom: 0;
+  translate: 50% 58%;
+  fill: none;
+  stroke: var(--wheel);
+}
+
+@media (min-width: 56rem) {
+  .pitch {
+    padding-block: 6.5rem 9rem;
+  }
+
+  h1 {
+    max-width: 7.5em;
+  }
+
+  .wheel {
+    width: 46rem;
+    right: max(-17rem, calc(50% - 52rem));
+    bottom: 50%;
+    translate: 0 56%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .wheel {
+      animation: turn linear both;
+      animation-timeline: scroll();
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 200deg;
+  }
+}
+
+main > .wrap {
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.lead {
+  margin-top: 0.75rem;
+  color: var(--soft);
+}
+
+table {
+  width: 100%;
+  margin-top: 2.5rem;
+  border-collapse: collapse;
+}
+
+tbody th,
+td {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-size: 1.375rem;
+  font-weight: 650;
+  vertical-align: baseline;
+}
+
+tbody th span {
+  display: block;
+  color: var(--soft);
+  font-size: 1.0625rem;
+  font-weight: 400;
+}
+
+td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps {
+  padding-block: clamp(4rem, 9vw, 6rem);
+  background: var(--band);
+}
+
+ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  list-style: none;
+  counter-reset: step;
+}
+
+li {
+  counter-increment: step;
+}
+
+li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 3rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1;
+}
+
+li p {
+  margin-top: 0.4rem;
+  color: var(--soft);
+}
+
+.visit {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 2.5rem 4rem;
+}
+
+address {
+  margin-top: 1.25rem;
+  font-style: normal;
+  line-height: 1.9;
+}
+
+dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+dt {
+  font-weight: 650;
+}
+
+footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
